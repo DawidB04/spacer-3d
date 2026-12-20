@@ -8,9 +8,9 @@
 <title>Splot Wola · Wirtualny spacer</title>
 <link rel="icon" href="./mark.svg" type="image/svg+xml">
 <link rel="preload" as="image" href="./salon.jpg">
-  <script type="module" crossorigin src="./index-bMjadqYC.js"></script>
-  <link rel="modulepreload" crossorigin href="./three-DoU3S5cz.js">
-  <link rel="stylesheet" crossorigin href="./index-B-c71SHJ.css">
+  <script type="module" crossorigin src="./index-DdvTtzua.js"></script>
+  <link rel="modulepreload" crossorigin href="./three-DeGjQzey.js">
+  <link rel="stylesheet" crossorigin href="./index-D0upiyxQ.css">
 </head>
 <body class="welcome" data-mode="walk">
 <canvas id="view" aria-label="Mieszkanie Splot Wola w skali 1 do 1" tabindex="-1"></canvas>
@@ -22,6 +22,7 @@
    <button id="enter" disabled><svg viewBox="0 0 24 24" class="i" aria-hidden="true"><path d="M14 5a1.7 1.7 0 1 1 0-3.4A1.7 1.7 0 1 1 14 5ZM5 12l1-4 5-2 2 1 2.5 4 3.5 1M12 7l-2 7 4 2 1.5 6M10 14l-2 5-4 2"/></svg><span>Wczytywanie…</span></button>
    <p id="error" role="alert"></p>
   </div>
+  <div class="mobileGuide">Lewy kciuk · ruch<br>Przeciągnięcie · rozglądanie</div>
   <div class="guide"><span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> Chodzenie</span><span><svg viewBox="0 0 24 24" class="i" aria-hidden="true"><path d="M5 8a7 7 0 0 1 14 0v8a7 7 0 0 1-14 0ZM12 5v4"/></svg> Rozglądanie się</span><span><kbd>E</kbd> Drzwi</span><span><kbd>M</kbd> Rzut 3D</span><span><kbd>P</kbd> Miarka</span></div>
 </section>
 <div id="hud">
@@ -36,6 +37,16 @@
    <button id="expand" title="Przełącz rzut 3D (M)" aria-label="Przełącz rzut 3D"><span id="room">Przedpokój</span><svg viewBox="0 0 24 24" class="i" aria-hidden="true"><path d="m12 2 9 5v10l-9 5-9-5V7z M3 7l9 5 9-5 M12 12v10 M7.5 4.5l9 5"/></svg></button>
  </aside>
  <div id="aim"></div>
+ <div id="layouts" class="glass" role="group" aria-label="Ustawienie mebli w salonie">
+   <span>Układ</span>
+   <button id="layoutA" data-layout="a" aria-pressed="true" aria-label="Układ A · sofa po prawej" title="Sofa po prawej, telewizor po lewej (1)">A</button>
+   <button id="layoutB" data-layout="b" aria-pressed="false" aria-label="Układ B · sofa po lewej" title="Sofa po lewej, telewizor po prawej (2)">B</button>
+   <button id="layoutEmpty" data-layout="empty" aria-pressed="false" aria-label="Bez mebli" title="Ukryj meble (0)"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 10V7q0-3 3-3h8q3 0 3 3v3M5 18v2m14-2v2M3 10q3-1 3 2v2h12v-2q0-3 3-2v6q0 2-2 2H5q-2 0-2-2zM3 3l18 18"/></svg></button>
+ </div>
+ <button id="joystick" class="glass" aria-label="Chodzenie · przeciągnij drążek"><svg viewBox="0 0 100 100"><path d="M45 13l5-5 5 5m32 32 5 5-5 5M45 87l5 5 5-5M13 45l-5 5 5 5"/></svg><i id="knob"></i></button>
+ <button id="touchDoor" class="glass" hidden><svg class="i" viewBox="0 0 24 24"><path d="M4 21h16M6 21V4h12v17M9 4v17m5-9h1"/></svg><span></span></button>
+ <button id="touchPoint" class="glass" aria-label="Zaznacz punkt na środku widoku"><svg class="i" viewBox="0 0 24 24"><path d="M3 12h5m8 0h5M12 3v5m0 8v5M5 12a7 7 0 1 0 14 0 7 7 0 1 0-14 0Z"/></svg>Punkt</button>
+ <button id="homeTouch" class="glass" aria-label="Wróć do wejścia"><svg class="i" viewBox="0 0 24 24"><path d="M3 10 12 3l9 7M5 9v12h5v-7h4v7h5V9"/></svg></button>
  <div id="message" class="glass" hidden></div>
  <nav class="modes glass" aria-label="Kamera">
   <button id="walk" class="" title="Spacer" aria-label="Spacer"><svg viewBox="0 0 24 24" class="i" aria-hidden="true"><path d="M14 5a1.7 1.7 0 1 1 0-3.4A1.7 1.7 0 1 1 14 5ZM5 12l1-4 5-2 2 1 2.5 4 3.5 1M12 7l-2 7 4 2 1.5 6M10 14l-2 5-4 2"/></svg><span>Spacer</span></button><button id="map" class="" title="Rzut 3D (M)" aria-label="Rzut 3D (M)"><svg viewBox="0 0 24 24" class="i" aria-hidden="true"><path d="m12 2 9 5v10l-9 5-9-5V7z M3 7l9 5 9-5 M12 12v10 M7.5 4.5l9 5"/></svg><span>Rzut 3D</span></button><button id="free" class="" title="Swobodna kamera" aria-label="Swobodna kamera"><svg viewBox="0 0 24 24" class="i" aria-hidden="true"><path d="M21 3 3 10.5l8 2.5 2.5 8zM21 3 11 13"/></svg><span>Swobodna kamera</span></button>
@@ -58,11 +69,13 @@
 </div>
 <dialog id="manual">
  <div class="manual-head"><h2>Sterowanie</h2><button id="close" class="" title="Zamknij" aria-label="Zamknij"><svg viewBox="0 0 24 24" class="i" aria-hidden="true"><path d="M5 5l14 14M5 19 19 5"/></svg></button></div>
- <div class="shortcuts"><div>Chodzenie<span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></span></div><div>Rozglądanie się<span><kbd>Mysz</kbd></span></div><div>Szybszy spacer<span><kbd>Shift</kbd></span></div><div>Otwórz lub zamknij drzwi<span><kbd>E</kbd></span></div><div>Rzut 3D lub spacer<span><kbd>M</kbd></span></div><div>Wróć do wejścia<span><kbd>R</kbd></span></div><div>Dzień lub wieczór<span><kbd>L</kbd></span></div><div>Pełny ekran<span><kbd>F</kbd></span></div><div>Ukryj lub pokaż interfejs<span><kbd>H</kbd></span></div><div>Włącz lub wyłącz miarkę<span><kbd>P</kbd></span></div><div>Cofnij punkt / wyczyść pomiar<span><kbd>⌫</kbd><kbd>C</kbd></span></div><div>Uwolnij kursor<span><kbd>Esc</kbd></span></div></div>
- <p>Miarka mierzy odległość w linii prostej w modelu 3D. Wybierz dwa punkty kliknięciem lub spójrz na nie i naciśnij spację. Między punktami możesz chodzić. Kolejne kliknięcie zaczyna nowy pomiar.</p>
+ <p class="phoneHelp">Przesuń drążek po lewej, aby iść. Drugim palcem przeciągaj widok. Podejdź do drzwi i spójrz na nie, żeby pokazać przycisk otwierania. W miarce dotknij dwóch powierzchni albo użyj przycisku „Punkt” z celownikiem. Wynik w cm to odległość w linii prostej. Dotknij pokoju na minimapie, by do niego przejść. W rzucie i swobodnej kamerze obróć widok jednym palcem, a dwoma zmień powiększenie.</p>
+ <p>W układzie A kanapa stoi po prawej stronie, patrząc na loggię. Układ B zamienia kanapę i telewizor miejscami. Przekreślona kanapa ukrywa wyposażenie.</p>
+ <div class="shortcuts"><div>Układ A / B / bez mebli<span><kbd>1</kbd><kbd>2</kbd><kbd>0</kbd></span></div><div>Chodzenie<span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></span></div><div>Rozglądanie się<span><kbd>Mysz</kbd></span></div><div>Szybszy spacer<span><kbd>Shift</kbd></span></div><div>Otwórz lub zamknij drzwi<span><kbd>E</kbd></span></div><div>Rzut 3D lub spacer<span><kbd>M</kbd></span></div><div>Wróć do wejścia<span><kbd>R</kbd></span></div><div>Dzień lub wieczór<span><kbd>L</kbd></span></div><div>Pełny ekran<span><kbd>F</kbd></span></div><div>Ukryj lub pokaż interfejs<span><kbd>H</kbd></span></div><div>Włącz lub wyłącz miarkę<span><kbd>P</kbd></span></div><div>Cofnij punkt / wyczyść pomiar<span><kbd>⌫</kbd><kbd>C</kbd></span></div><div>Uwolnij kursor<span><kbd>Esc</kbd></span></div></div>
+ <p class="desktopHelp">Miarka mierzy odległość w linii prostej w modelu 3D. Wybierz dwa punkty kliknięciem lub spójrz na nie i naciśnij spację. Między punktami możesz chodzić. Kolejne kliknięcie zaczyna nowy pomiar.</p>
  <p>Wymiary modelu są orientacyjne. Przed zamówieniem wyposażenia sprawdź je na miejscu.</p>
- <p>Kliknij w widok, aby przejąć mysz. Po naciśnięciu Esc możesz wybrać pomieszczenie na minimapie.</p>
- <p>W rzucie i swobodnej kamerze przeciągnij, by obrócić widok. Kółko przybliża, a prawy przycisk przesuwa. W swobodnej kamerze użyj też WASD i klawiszy Q oraz E do zmiany wysokości.</p>
+ <p class="desktopHelp">Kliknij w widok, aby przejąć mysz. Po naciśnięciu Esc możesz wybrać pomieszczenie na minimapie.</p>
+ <p class="desktopHelp">W rzucie i swobodnej kamerze przeciągnij, by obrócić widok. Kółko przybliża, a prawy przycisk przesuwa. W swobodnej kamerze użyj też WASD i klawiszy Q oraz E do zmiany wysokości.</p>
 </dialog>
+<button id="showTouch" class="glass" aria-label="Pokaż sterowanie"><svg class="i" viewBox="0 0 24 24"><path d="M2 12Q12-3 22 12 12 27 2 12ZM9 12a3 3 0 1 0 6 0 3 3 0 1 0-6 0"/></svg></button>
 </body></html>
-
