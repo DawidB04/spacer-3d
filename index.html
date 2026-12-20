@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#292821">
+<title>Splot Wola · Wirtualny spacer</title>
+<link rel="icon" href="./mark.svg" type="image/svg+xml">
+<link rel="preload" as="image" href="./salon.jpg">
+  <script type="module" crossorigin src="./index-bMjadqYC.js"></script>
+  <link rel="modulepreload" crossorigin href="./three-DoU3S5cz.js">
+  <link rel="stylesheet" crossorigin href="./index-B-c71SHJ.css">
+</head>
+<body class="welcome" data-mode="walk">
+<canvas id="view" aria-label="Mieszkanie Splot Wola w skali 1 do 1" tabindex="-1"></canvas>
+<section class="cover" aria-label="Prezentacja mieszkania">
+  <div class="hero">
+   <div class="location"><svg viewBox="0 0 24 24" class="i" aria-hidden="true"><path d="M20 10q0 5-8 12-8-7-8-12a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"/></svg>Warszawa, Wola</div>
+   <h1>Wirtualny<br>spacer</h1>
+   <p class="details">2 pokoje <b></b> Skala 1:1 <b></b> Loggia</p>
+   <button id="enter" disabled><svg viewBox="0 0 24 24" class="i" aria-hidden="true"><path d="M14 5a1.7 1.7 0 1 1 0-3.4A1.7 1.7 0 1 1 14 5ZM5 12l1-4 5-2 2 1 2.5 4 3.5 1M12 7l-2 7 4 2 1.5 6M10 14l-2 5-4 2"/></svg><span>Wczytywanie…</span></button>
+   <p id="error" role="alert"></p>
+  </div>
+  <div class="guide"><span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> Chodzenie</span><span><svg viewBox="0 0 24 24" class="i" aria-hidden="true"><path d="M5 8a7 7 0 0 1 14 0v8a7 7 0 0 1-14 0ZM12 5v4"/></svg> Rozglądanie się</span><span><kbd>E</kbd> Drzwi</span><span><kbd>M</kbd> Rzut 3D</span><span><kbd>P</kbd> Miarka</span></div>
+</section>
+<div id="hud">
+ <div id="measureOverlay" aria-hidden="true" hidden>
+   <div id="measureLine"></div><i id="dotA"></i><i id="dotB"></i><span id="measureLabel"></span>
+ </div>
+ <div class="brand"><img src="./mark.svg" alt="" width="42" height="42"><strong>SPLOT WOLA</strong><span class="divider">|</span><span>37,30 m²</span></div>
+ <aside class="minimap glass" aria-label="Minimapa">
+   <svg id="plan" viewBox="-54 -856 710 923" aria-label="Wybierz pomieszczenie">
+     <defs><linearGradient id="beam" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#ffbe67" stop-opacity="0"/><stop offset="1" stop-color="#ffb75a" stop-opacity=".85"/></linearGradient></defs>
+   </svg>
+   <button id="expand" title="Przełącz rzut 3D (M)" aria-label="Przełącz rzut 3D"><span id="room">Przedpokój</span><svg viewBox="0 0 24 24" class="i" aria-hidden="true"><path d="m12 2 9 5v10l-9 5-9-5V7z M3 7l9 5 9-5 M12 12v10 M7.5 4.5l9 5"/></svg></button>
+ </aside>
+ <div id="aim"></div>
+ <div id="message" class="glass" hidden></div>
+ <nav class="modes glass" aria-label="Kamera">
+  <button id="walk" class="" title="Spacer" aria-label="Spacer"><svg viewBox="0 0 24 24" class="i" aria-hidden="true"><path d="M14 5a1.7 1.7 0 1 1 0-3.4A1.7 1.7 0 1 1 14 5ZM5 12l1-4 5-2 2 1 2.5 4 3.5 1M12 7l-2 7 4 2 1.5 6M10 14l-2 5-4 2"/></svg><span>Spacer</span></button><button id="map" class="" title="Rzut 3D (M)" aria-label="Rzut 3D (M)"><svg viewBox="0 0 24 24" class="i" aria-hidden="true"><path d="m12 2 9 5v10l-9 5-9-5V7z M3 7l9 5 9-5 M12 12v10 M7.5 4.5l9 5"/></svg><span>Rzut 3D</span></button><button id="free" class="" title="Swobodna kamera" aria-label="Swobodna kamera"><svg viewBox="0 0 24 24" class="i" aria-hidden="true"><path d="M21 3 3 10.5l8 2.5 2.5 8zM21 3 11 13"/></svg><span>Swobodna kamera</span></button>
+ </nav>
+ <button id="measure" class="glass" aria-pressed="false" aria-label="Miarka (P)" title="Miarka (P)">
+   <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 16.5 16.5 2 22 7.5 7.5 22Z M6 12.5l2 2m1-5 3 3m0-6 2 2m1-5 3 3"/></svg><span>Miarka</span><kbd>P</kbd>
+ </button>
+ <section id="measurePanel" class="glass" aria-label="Pomiar odległości" hidden>
+   <div class="measureHead"><span id="measureStep"></span>
+    <button id="undoMeasure" aria-label="Cofnij punkt" title="Cofnij punkt (Backspace)"><svg viewBox="0 0 24 24" class="i" aria-hidden="true"><path d="M9 5 3 11l6 6M3 11h11a6 6 0 0 1 6 6v2"/></svg></button>
+    <button id="clearMeasure" aria-label="Wyczyść pomiar" title="Wyczyść pomiar (C)"><svg viewBox="0 0 24 24" class="i" aria-hidden="true"><path d="M4 6h16M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7m4-7v7"/></svg></button>
+    <button id="endMeasure" aria-label="Zamknij miarkę" title="Zamknij miarkę (P)"><svg viewBox="0 0 24 24" class="i" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
+   </div>
+   <output id="measureValue"></output><div id="measureHint"></div>
+ </section>
+ <div class="utilities glass">
+  <button id="roof" class="" title="Pokaż sufit" aria-label="Pokaż sufit"><svg viewBox="0 0 24 24" class="i" aria-hidden="true"><path d="M2 11 12 3l10 8M5 10v10h14V10"/></svg></button><button id="light" class="" title="Włącz wieczór (L)" aria-label="Włącz wieczór (L)"><svg viewBox="0 0 24 24" class="i" aria-hidden="true"><path d="M17 12a5 5 0 1 1-10 0 5 5 0 0 1 10 0ZM12 1v2.5M12 20.5V23M1 12h2.5M20.5 12H23M4.2 4.2 6 6M18 18l1.8 1.8M4.2 19.8 6 18M18 6l1.8-1.8"/></svg></button><button id="full" class="" title="Pełny ekran (F)" aria-label="Pełny ekran (F)"><svg viewBox="0 0 24 24" class="i" aria-hidden="true"><path d="M8 3H3v5M16 3h5v5M3 16v5h5M16 21h5v-5"/></svg></button><button id="hide" class="" title="Ukryj interfejs (H)" aria-label="Ukryj interfejs (H)"><svg viewBox="0 0 24 24" class="i" aria-hidden="true"><path d="M3 3l18 18M9.6 5.3Q16 3.6 22 12q-1.7 2.6-3.2 3.8M6.3 6.3Q4 7.8 2 12q5.7 9 14.1 6M9.5 9.5a3.54 3.54 0 0 0 5 5"/></svg></button><button id="help" class="" title="Sterowanie (?)" aria-label="Sterowanie (?)"><svg viewBox="0 0 24 24" class="i" aria-hidden="true"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0ZM9.1 9a3 3 0 1 1 4.8 2.5Q12 12.6 12 14M12 17v.1"/></svg></button>
+ </div>
+ <div class="tip glass" id="tip"></div>
+</div>
+<dialog id="manual">
+ <div class="manual-head"><h2>Sterowanie</h2><button id="close" class="" title="Zamknij" aria-label="Zamknij"><svg viewBox="0 0 24 24" class="i" aria-hidden="true"><path d="M5 5l14 14M5 19 19 5"/></svg></button></div>
+ <div class="shortcuts"><div>Chodzenie<span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></span></div><div>Rozglądanie się<span><kbd>Mysz</kbd></span></div><div>Szybszy spacer<span><kbd>Shift</kbd></span></div><div>Otwórz lub zamknij drzwi<span><kbd>E</kbd></span></div><div>Rzut 3D lub spacer<span><kbd>M</kbd></span></div><div>Wróć do wejścia<span><kbd>R</kbd></span></div><div>Dzień lub wieczór<span><kbd>L</kbd></span></div><div>Pełny ekran<span><kbd>F</kbd></span></div><div>Ukryj lub pokaż interfejs<span><kbd>H</kbd></span></div><div>Włącz lub wyłącz miarkę<span><kbd>P</kbd></span></div><div>Cofnij punkt / wyczyść pomiar<span><kbd>⌫</kbd><kbd>C</kbd></span></div><div>Uwolnij kursor<span><kbd>Esc</kbd></span></div></div>
+ <p>Miarka mierzy odległość w linii prostej w modelu 3D. Wybierz dwa punkty kliknięciem lub spójrz na nie i naciśnij spację. Między punktami możesz chodzić. Kolejne kliknięcie zaczyna nowy pomiar.</p>
+ <p>Wymiary modelu są orientacyjne. Przed zamówieniem wyposażenia sprawdź je na miejscu.</p>
+ <p>Kliknij w widok, aby przejąć mysz. Po naciśnięciu Esc możesz wybrać pomieszczenie na minimapie.</p>
+ <p>W rzucie i swobodnej kamerze przeciągnij, by obrócić widok. Kółko przybliża, a prawy przycisk przesuwa. W swobodnej kamerze użyj też WASD i klawiszy Q oraz E do zmiany wysokości.</p>
+</dialog>
+</body></html>
+
