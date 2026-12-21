@@ -8,9 +8,9 @@
 <title>Splot Wola · Wirtualny spacer</title>
 <link rel="icon" href="./mark.svg" type="image/svg+xml">
 <link rel="preload" as="image" href="./salon.jpg">
-  <script type="module" crossorigin src="./index-CF3pCZiR.js"></script>
-  <link rel="modulepreload" crossorigin href="./three-BJ3MUlM1.js">
-  <link rel="stylesheet" crossorigin href="./index-Dt5fv0Ph.css">
+  <script type="module" crossorigin src="./index-BF8mo-gC.js"></script>
+  <link rel="modulepreload" crossorigin href="./three-B8H9j5NS.js">
+  <link rel="stylesheet" crossorigin href="./index-CxHdlIni.css">
 </head>
 <body class="welcome" data-mode="walk">
 <canvas id="view" aria-label="Mieszkanie Splot Wola w skali 1 do 1" tabindex="-1"></canvas>
@@ -38,6 +38,7 @@
  </aside>
  <div id="aim"></div>
  <button class="glass" id="interior" aria-label="Wnętrze · światło, zasłony, szafy i biurko (I)" title="Wnętrze (I)">Wnętrze ＋</button>
+ <button class="glass" id="compare">V04 ⇄</button>
  <div id="layouts"  class="glass" role="group" aria-label="Ustawienie mebli w salonie">
    <span>Układ</span>
    <button id="layoutA" data-layout="a" aria-pressed="true" aria-label="Układ A · sofa po prawej" title="Sofa po prawej, telewizor po lewej (1)">A</button>
@@ -71,13 +72,14 @@
 <dialog id="manual">
  <div class="manual-head"><h2>Sterowanie</h2><button id="close" class="" title="Zamknij" aria-label="Zamknij"><svg viewBox="0 0 24 24" class="i" aria-hidden="true"><path d="M5 5l14 14M5 19 19 5"/></svg></button></div>
  <p class="phoneHelp">Przesuń drążek po lewej, aby iść. Drugim palcem przeciągaj widok. Podejdź do drzwi i spójrz na nie, żeby pokazać przycisk otwierania. W miarce dotknij dwóch powierzchni albo użyj przycisku „Punkt” z celownikiem. Wynik w cm to odległość w linii prostej. Dotknij pokoju na minimapie, by do niego przejść. W rzucie i swobodnej kamerze obróć widok jednym palcem, a dwoma zmień powiększenie.</p>
+ <p>Przycisk V04 ⇄ przełącza wersje bez zmiany kadru. W menu „Wnętrze” wybierzesz jakość, porę dnia i zasilanie monitorów. Zabudowa za oknem jest przybliżona.</p>
  <p>W układzie A kanapa stoi po prawej stronie, patrząc na loggię. Układ B zamienia kanapę i telewizor miejscami. Przekreślona kanapa ukrywa wyposażenie.</p>
- <div class="shortcuts"><div>Wnętrze i biurko<span><kbd>I</kbd></span></div><div>Układ A / B / bez mebli<span><kbd>1</kbd><kbd>2</kbd><kbd>0</kbd></span></div><div>Chodzenie<span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></span></div><div>Rozglądanie się<span><kbd>Mysz</kbd></span></div><div>Szybszy spacer<span><kbd>Shift</kbd></span></div><div>Otwórz lub zamknij drzwi<span><kbd>E</kbd></span></div><div>Rzut 3D lub spacer<span><kbd>M</kbd></span></div><div>Wróć do wejścia<span><kbd>R</kbd></span></div><div>Cztery sceny światła<span><kbd>L</kbd></span></div><div>Pełny ekran<span><kbd>F</kbd></span></div><div>Ukryj lub pokaż interfejs<span><kbd>H</kbd></span></div><div>Włącz lub wyłącz miarkę<span><kbd>P</kbd></span></div><div>Cofnij punkt / wyczyść pomiar<span><kbd>⌫</kbd><kbd>C</kbd></span></div><div>Uwolnij kursor<span><kbd>Esc</kbd></span></div></div>
+ <div class="shortcuts"><div>Porównaj V03 / V04<span><kbd>V</kbd></span></div><div>Wnętrze i biurko<span><kbd>I</kbd></span></div><div>Układ A / B / bez mebli<span><kbd>1</kbd><kbd>2</kbd><kbd>0</kbd></span></div><div>Chodzenie<span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></span></div><div>Rozglądanie się<span><kbd>Mysz</kbd></span></div><div>Szybszy spacer<span><kbd>Shift</kbd></span></div><div>Otwórz lub zamknij drzwi<span><kbd>E</kbd></span></div><div>Rzut 3D lub spacer<span><kbd>M</kbd></span></div><div>Wróć do wejścia<span><kbd>R</kbd></span></div><div>Cztery sceny światła<span><kbd>L</kbd></span></div><div>Pełny ekran<span><kbd>F</kbd></span></div><div>Ukryj lub pokaż interfejs<span><kbd>H</kbd></span></div><div>Włącz lub wyłącz miarkę<span><kbd>P</kbd></span></div><div>Cofnij punkt / wyczyść pomiar<span><kbd>⌫</kbd><kbd>C</kbd></span></div><div>Uwolnij kursor<span><kbd>Esc</kbd></span></div></div>
  <p class="desktopHelp">Miarka mierzy odległość w linii prostej w modelu 3D. Wybierz dwa punkty kliknięciem lub spójrz na nie i naciśnij spację. Między punktami możesz chodzić. Kolejne kliknięcie zaczyna nowy pomiar.</p>
  <p>Wymiary modelu są orientacyjne. Przed zamówieniem wyposażenia sprawdź je na miejscu.</p>
  <p class="desktopHelp">Kliknij w widok, aby przejąć mysz. Po naciśnięciu Esc możesz wybrać pomieszczenie na minimapie.</p>
  <p class="desktopHelp">W rzucie i swobodnej kamerze przeciągnij, by obrócić widok. Kółko przybliża, a prawy przycisk przesuwa. W swobodnej kamerze użyj też WASD i klawiszy Q oraz E do zmiany wysokości.</p>
 </dialog>
 <button id="showTouch" class="glass" aria-label="Pokaż sterowanie"><svg class="i" viewBox="0 0 24 24"><path d="M2 12Q12-3 22 12 12 27 2 12ZM9 12a3 3 0 1 0 6 0 3 3 0 1 0-6 0"/></svg></button>
-<dialog id="atelier"><div class="manual-head"><strong>Dark Modern Luxury</strong><form method="dialog"><button aria-label="Zamknij">✕</button></form></div></dialog>
+<dialog id="atelier"><div class="manual-head"><strong>Dark Modern Luxury</strong><form method="dialog"><button aria-label="Zamknij">✕</button></form></div><section id="quality" aria-label="Jakość grafiki V04"><span>Jakość V04</span><div><button data-quality="performance">Performance</button><button data-quality="high">High</button><button data-quality="ultra">Ultra</button></div></section></dialog>
 </body></html>
